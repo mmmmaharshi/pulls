@@ -10,6 +10,8 @@
     "refresh": "bun refresh.ts",
     "build": "bun build.ts",
     "test": "bun test",
+    "check": "bun check --strict --target=es2023 --noUnusedLocals --noUnusedParameters *.ts test/*.ts",
+    "lint": "bun lint --type-aware",
     "preview": "bun run build && bunx wrangler dev",
     "deploy": "bun run build && bunx wrangler deploy",
     "deploy:dry-run": "bun run build && bunx wrangler deploy --dry-run"

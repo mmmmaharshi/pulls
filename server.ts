@@ -48,7 +48,7 @@ routes[`/${DATA_FILE}`] = () =>
   });
 
 void refreshLiveData();
-setInterval(refreshLiveData, REFRESH_INTERVAL_MS);
+setInterval(() => void refreshLiveData(), REFRESH_INTERVAL_MS);
 
 const server = Bun.serve({
   port: Number(Bun.env.PORT ?? 3000),

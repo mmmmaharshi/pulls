@@ -4,16 +4,16 @@ import worker, { type WorkerEnv } from "../worker.ts";
 function makeEnv(overrides: Partial<WorkerEnv> = {}): WorkerEnv {
   return {
     ASSETS: {
-      fetch: async (_request) => new Response("asset", {
+      fetch: (_request) => Promise.resolve(new Response("asset", {
         headers: {
           "Content-Type": "text/html; charset=utf-8",
           "Cache-Control": "public, max-age=300",
         },
-      }),
+      })),
     },
     PRS: {
-      get: async () => null,
-      put: async () => {},
+      get: () => Promise.resolve(null),
+      put: () => Promise.resolve(),
     },
     ...overrides,
   };
@@ -65,8 +65,8 @@ describe("worker fetch", () => {
       new Request("https://pullboard.pmanoharmaharshi.workers.dev/data.js"),
       makeEnv({
         PRS: {
-          get: async () => "window.PR_DATA = {};",
-          put: async () => {},
+          get: () => Promise.resolve("window.PR_DATA = {};"),
+          put: () => Promise.resolve(),
         },
       }),
     );

@@ -24,6 +24,10 @@ To update the saved copy by hand, run `bun run refresh`. To hide private reposit
 - Local server: `PUBLIC_ONLY=true bun run dev`
 - Cloudflare: set `PUBLIC_ONLY` to `"true"` in `wrangler.jsonc`
 
+## Check
+
+Run `bun run test`, `bun run check`, and `bun run lint` to verify changes.
+
 ## Build
 
 Run `bun run build`. Bun copies the site files and `data.js` to `dist/`.
