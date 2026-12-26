@@ -2,6 +2,7 @@
   "name": "pulls",
   "private": true,
   "version": "1.0.0",
+  "packageManager": "bun@1.5.0",
   "type": "module",
   "scripts": {
     "dev": "bun --hot server.ts",

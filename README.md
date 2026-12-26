@@ -38,6 +38,10 @@ The KV namespace binding is already set in `wrangler.jsonc`.
 
 For a different Cloudflare account, create a KV namespace with `bunx wrangler kv namespace create PULLS_DATA` and replace the id in `wrangler.jsonc`.
 
+Pushes to `main` also deploy through Cloudflare Workers Builds. The build runs `bun run build`, then `bunx wrangler deploy`.
+
+Live site: <https://pulls.pmanoharmaharshi.workers.dev>
+
 The page works without the token, but refresh jobs need it. Run `bun run preview` to test Cloudflare locally, or `bun run deploy:dry-run` to check the build without uploading.
 
 ## Files
