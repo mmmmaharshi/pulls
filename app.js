@@ -139,7 +139,7 @@ function percent(part, total) {
 
 function setupStaticChrome() {
   const login = USER.login;
-  document.getElementById("hero-login").textContent = login ? `@${login}` : "";
+  document.getElementById("user-login").textContent = login ? `@${login}` : "";
   document.getElementById("github-profile-link").href = login
     ? `https://github.com/${encodeURIComponent(login)}`
     : "https://github.com";

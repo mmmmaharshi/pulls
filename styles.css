@@ -176,33 +176,7 @@ svg {
 main {
   width: min(var(--max-width), calc(100% - 48px));
   margin: 0 auto;
-  padding: 56px 0 64px;
-}
-
-.page-head {
-  max-width: 680px;
-  padding-bottom: 40px;
-}
-
-.page-head h1 {
-  margin: 0;
-  font-size: clamp(2rem, 4vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.1;
-  letter-spacing: -0.035em;
-}
-
-.lede {
-  margin: 14px 0 0;
-  color: var(--ink-2);
-  font-size: 16px;
-}
-
-.lede strong {
-  color: var(--ink);
-  font-family: var(--font-mono);
-  font-size: 0.92em;
-  font-weight: 500;
+  padding: 28px 0 64px;
 }
 
 .page-meta {
@@ -210,9 +184,16 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  margin: 14px 0 0;
+  margin: 0 0 32px;
   color: var(--ink-3);
   font-size: 13px;
+}
+
+.page-meta strong {
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 0.96em;
+  font-weight: 500;
 }
 
 .meta-note {
@@ -688,14 +669,6 @@ main {
 }
 
 @media (max-width: 860px) {
-  main {
-    padding-top: 44px;
-  }
-
-  .page-head {
-    padding-bottom: 32px;
-  }
-
   .summary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px 32px;
@@ -725,15 +698,11 @@ main {
   }
 
   main {
-    padding: 40px 0 52px;
+    padding: 24px 0 52px;
   }
 
   .header-inner {
     min-height: 58px;
-  }
-
-  .page-head h1 {
-    font-size: 2rem;
   }
 
   .tabs {
