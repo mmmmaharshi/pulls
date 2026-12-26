@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
-  "name": "pulls",
+  "name": "pullboard",
   "main": "worker.ts",
   "compatibility_date": "2026-12-26",
   "vars": {
@@ -11,7 +11,7 @@
     "binding": "ASSETS",
     "run_worker_first": true
   },
-  // Run `bunx wrangler kv namespace create PULLS_DATA`, then replace this id.
+  // Run `bunx wrangler kv namespace create PULLBOARD_DATA`, then replace this id.
   "kv_namespaces": [
     {
       "binding": "PRS",

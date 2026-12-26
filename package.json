@@ -1,5 +1,5 @@
 {
-  "name": "pulls",
+  "name": "pullboard",
   "private": true,
   "version": "1.0.0",
   "packageManager": "bun@1.5.0",

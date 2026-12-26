@@ -144,10 +144,10 @@ function setupStaticChrome() {
     ? `https://github.com/${encodeURIComponent(login)}`
     : "https://github.com";
   if (login) {
-    document.title = `Pull requests by @${login}: Open, Merged, Closed`;
+    document.title = `Pullboard — @${login} pull requests: Open, Merged, Closed`;
     document.querySelector('meta[name="description"]')?.setAttribute(
       "content",
-      `Track pull requests by @${login} in one dashboard: waiting, merged, and closed pull requests across repositories, refreshed hourly.`,
+      `Track pull requests by @${login} in Pullboard: waiting, merged, and closed pull requests across repositories, refreshed hourly.`,
     );
   }
 

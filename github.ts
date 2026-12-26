@@ -22,7 +22,7 @@ async function githubGraphql<T>(
     headers: {
       Authorization: `bearer ${token}`,
       "Content-Type": "application/json",
-      "User-Agent": "pulls",
+      "User-Agent": "pullboard",
     },
     body: JSON.stringify({ query, variables }),
   });

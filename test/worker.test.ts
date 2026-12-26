@@ -22,11 +22,11 @@ function makeEnv(overrides: Partial<WorkerEnv> = {}): WorkerEnv {
 describe("worker fetch", () => {
   test("redirects public HTTP requests to HTTPS with 301", async () => {
     const response = await worker.fetch(
-      new Request("http://pulls.pmanoharmaharshi.workers.dev/list?x=1"),
+      new Request("http://pullboard.pmanoharmaharshi.workers.dev/list?x=1"),
       makeEnv(),
     );
     expect(response.status).toBe(301);
-    expect(response.headers.get("Location")).toBe("https://pulls.pmanoharmaharshi.workers.dev/list?x=1");
+    expect(response.headers.get("Location")).toBe("https://pullboard.pmanoharmaharshi.workers.dev/list?x=1");
     expect(response.headers.get("Strict-Transport-Security")).toContain("max-age=31536000");
   });
 
@@ -41,16 +41,16 @@ describe("worker fetch", () => {
 
   test("redirects /index.html to /", async () => {
     const response = await worker.fetch(
-      new Request("https://pulls.pmanoharmaharshi.workers.dev/index.html"),
+      new Request("https://pullboard.pmanoharmaharshi.workers.dev/index.html"),
       makeEnv(),
     );
     expect(response.status).toBe(301);
-    expect(response.headers.get("Location")).toBe("https://pulls.pmanoharmaharshi.workers.dev/");
+    expect(response.headers.get("Location")).toBe("https://pullboard.pmanoharmaharshi.workers.dev/");
   });
 
   test("adds security headers and keeps asset cache headers", async () => {
     const response = await worker.fetch(
-      new Request("https://pulls.pmanoharmaharshi.workers.dev/"),
+      new Request("https://pullboard.pmanoharmaharshi.workers.dev/"),
       makeEnv(),
     );
     expect(response.headers.get("Cache-Control")).toBe("public, max-age=300");
@@ -62,7 +62,7 @@ describe("worker fetch", () => {
 
   test("serves data.js from KV when present", async () => {
     const response = await worker.fetch(
-      new Request("https://pulls.pmanoharmaharshi.workers.dev/data.js"),
+      new Request("https://pullboard.pmanoharmaharshi.workers.dev/data.js"),
       makeEnv({
         PRS: {
           get: async () => "window.PR_DATA = {};",
