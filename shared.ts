@@ -183,6 +183,15 @@ export function serializeDataFile(payload: DataPayload): string {
   return `window.${DATA_GLOBAL} = ${raw};\n`;
 }
 
+export function parseDataFile(source: string): DataPayload {
+  const prefix = `window.${DATA_GLOBAL} = `;
+  const trimmed = source.trim();
+  if (!trimmed.startsWith(prefix) || !trimmed.endsWith(";")) {
+    throw new Error("Invalid data file format");
+  }
+  return JSON.parse(trimmed.slice(prefix.length, -1)) as DataPayload;
+}
+
 export function parsePublicOnly(value?: string): boolean {
   return value === "1" || value?.toLowerCase() === "true";
 }

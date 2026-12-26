@@ -4,8 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Pull requests.">
-  <title>Pulls</title>
+  <meta name="description" content="Track pull requests by @mmmmaharshi in one dashboard: waiting, merged, and closed pull requests across repositories, refreshed hourly.">
+  <link rel="canonical" href="https://pulls.pmanoharmaharshi.workers.dev/">
+  <title>Pull requests by @mmmmaharshi: Open, Merged, Closed</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Pulls",
+    "url": "https://pulls.pmanoharmaharshi.workers.dev/",
+    "description": "Pull requests by @mmmmaharshi in one dashboard.",
+    "author": {
+      "@type": "Person",
+      "name": "Manohar Maharshi",
+      "url": "https://github.com/mmmmaharshi",
+      "sameAs": ["https://github.com/mmmmaharshi"]
+    }
+  }
+  </script>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -25,7 +41,7 @@
       </a>
 
       <nav class="header-actions" aria-label="External links">
-        <a class="text-link" id="github-profile-link" href="https://github.com" target="_blank" rel="noopener noreferrer">
+        <a class="text-link" id="github-profile-link" href="https://github.com/mmmmaharshi" target="_blank" rel="noopener noreferrer">
           GitHub profile
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
@@ -37,7 +53,11 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="page-title">
-      <h1 class="hero-title" id="page-title"><span id="user-login"></span></h1>
+      <h1 class="hero-title" id="page-title">
+        <span class="hero-prefix">Pull requests by</span>
+        <span id="user-login">@mmmmaharshi</span>
+      </h1>
+      <p class="hero-note">Status across repositories, refreshed hourly.</p>
       <p class="page-meta">
         <span id="generated-at">Loading…</span>
         <span class="meta-note" id="private-pill" hidden>Includes private pull requests</span>
@@ -117,7 +137,7 @@
         <button class="clear-btn" id="clear-filters" type="button" hidden>Reset filters</button>
       </div>
 
-      <div class="pr-list" id="pr-list"></div>
+        <div class="pr-list" id="pr-list"></div>
 
       <div class="empty-state" id="empty-state" hidden>
         <h2>No pull requests match these filters.</h2>

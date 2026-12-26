@@ -49,5 +49,5 @@ The page works without the token, but refresh jobs need it. Run `bun run preview
 - `index.html`, `styles.css`, `app.js` — page
 - `data.js`, `refresh.ts`, `shared.ts`, `github.ts` — saved data and GitHub fetch
 - `server.ts`, `worker.ts`, `local-token.ts`, `static-files.ts` — local server and Cloudflare worker
-- `build.ts`, `wrangler.jsonc` — build and Cloudflare deploy
+- `build.ts`, `wrangler.jsonc`, `robots.txt`, `sitemap.xml`, `_headers` — build and Cloudflare config
 - `test/`, `fonts/` — Bun tests and Geist Mono

@@ -4,6 +4,7 @@ import {
   countStatuses,
   DATA_GLOBAL,
   filterPullRequests,
+  parseDataFile,
   parsePublicOnly,
   serializeDataFile,
   type RawPullRequest,
@@ -128,7 +129,7 @@ describe("serializeDataFile", () => {
     expect(text.startsWith(`${prefix}{`)).toBe(true);
     expect(text.endsWith("};\n")).toBe(true);
     expect(text.includes("\\u2028")).toBe(true);
-    const parsed = JSON.parse(text.slice(prefix.length, -2));
+    const parsed = parseDataFile(text);
     expect(parsed.pullRequests[0].title).toBe("line\u2028break");
   });
 });

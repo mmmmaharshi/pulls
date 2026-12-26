@@ -5,4 +5,6 @@ export const STATIC_FILES = [
   "favicon.svg",
   "fonts/geist-mono-latin.woff2",
   "fonts/geist-mono-latin-ext.woff2",
+  "robots.txt",
+  "sitemap.xml",
 ] as const;

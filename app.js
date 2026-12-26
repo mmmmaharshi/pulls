@@ -144,10 +144,10 @@ function setupStaticChrome() {
     ? `https://github.com/${encodeURIComponent(login)}`
     : "https://github.com";
   if (login) {
-    document.title = `Pulls · @${login}`;
+    document.title = `Pull requests by @${login}: Open, Merged, Closed`;
     document.querySelector('meta[name="description"]')?.setAttribute(
       "content",
-      `Pull requests by @${login}.`,
+      `Track pull requests by @${login} in one dashboard: waiting, merged, and closed pull requests across repositories, refreshed hourly.`,
     );
   }
 
@@ -237,7 +237,7 @@ function buildCard(pr) {
 
   const main = el("div", "pr-main");
 
-  const titleRow = el("div", "pr-title-row");
+  const titleRow = el("h2", "pr-title-row");
   const titleLink = el("a", "pr-title", pr.title);
   titleLink.href = pr.url;
   titleLink.target = "_blank";

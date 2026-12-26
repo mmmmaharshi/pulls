@@ -191,10 +191,31 @@ main {
 
 .hero-title {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.hero-prefix {
+  color: var(--ink-2);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+
+.hero-title #user-login {
   font-size: clamp(2.5rem, 6vw, 4rem);
   font-weight: 500;
   line-height: 1.02;
   letter-spacing: -0.055em;
+}
+
+.hero-note {
+  margin: 14px 0 0;
+  color: var(--ink-2);
+  font-size: 14px;
 }
 
 .page-meta {
@@ -202,7 +223,7 @@ main {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 12px;
-  margin: 16px 0 0;
+  margin: 8px 0 0;
   color: var(--ink-3);
   font-size: 13px;
 }
@@ -501,6 +522,7 @@ main {
   flex-wrap: wrap;
   align-items: baseline;
   gap: 6px 8px;
+  margin: 0;
 }
 
 .pr-title {
@@ -716,7 +738,7 @@ main {
     padding: 14px 0 28px;
   }
 
-  .hero-title {
+  .hero-title #user-login {
     font-size: clamp(2.1rem, 10vw, 2.75rem);
   }
 
