@@ -25,6 +25,7 @@
 :root {
   color-scheme: dark;
   --canvas: #0a0a0a;
+  --surface: #111111;
   --ink: #ffffff;
   --ink-2: rgb(255 255 255 / 66%);
   --ink-3: rgb(255 255 255 / 56%);
@@ -119,7 +120,7 @@ svg {
   top: 0;
   z-index: 10;
   border-bottom: 1px solid var(--border);
-  background: #101010;
+  background: var(--surface);
 }
 
 .header-inner {
@@ -158,31 +159,22 @@ svg {
 .text-link {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 7px 11px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--field);
+  gap: 6px;
+  border-radius: 4px;
   color: var(--ink-2);
   font-size: 13px;
-  font-weight: 500;
+  font-weight: 400;
   text-decoration: none;
-  transition: border-color 120ms ease, background-color 120ms ease, color 120ms ease;
+  transition: color 120ms ease;
 }
 
 .text-link:hover {
-  border-color: var(--border-strong);
-  background: var(--hover);
   color: var(--ink);
 }
 
-.text-link:active {
-  background: var(--pressed);
-}
-
 .text-link svg {
-  width: 13px;
-  height: 13px;
+  width: 14px;
+  height: 14px;
   color: var(--ink-3);
 }
 
@@ -742,7 +734,6 @@ main {
   }
 
   .text-link {
-    padding: 6px 9px;
     font-size: 12.5px;
   }
 
