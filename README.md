@@ -44,7 +44,7 @@ For a different Cloudflare account, create a KV namespace with `bunx wrangler kv
 
 Pushes to `main` also deploy through Cloudflare Workers Builds. The build runs `bun run build`, then `bunx wrangler deploy`.
 
-Live site: <https://pullboard.pmanoharmaharshi.workers.dev>
+Live site: <https://pullboard.maharshi.work>
 
 The page works without the token, but refresh jobs need it. Run `bun run preview` to test Cloudflare locally, or `bun run deploy:dry-run` to check the build without uploading.
 
