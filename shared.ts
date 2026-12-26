@@ -137,8 +137,8 @@ export function buildPayload(
     user.login,
     publicOnly,
   );
-  const pullRequests = [...included]
-    .sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""))
+  const pullRequests = included
+    .toSorted((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""))
     .map((pr): PullRequest => ({
       number: pr.number,
       title: pr.title,
