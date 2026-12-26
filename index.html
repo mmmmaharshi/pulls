@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Pull requests.">
+  <title>Pulls</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#pull-requests">Skip to pull requests</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="Pulls home">
+        <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="5" r="2.5"/><circle cx="6" cy="19" r="2.5"/>
+          <circle cx="18" cy="19" r="2.5"/>
+          <path d="M6 7.5v9"/><path d="M18 16.5V9a3 3 0 0 0-3-3h-3"/>
+          <path d="m14.5 3.5-2.5 2.5 2.5 2.5"/>
+        </svg>
+        <span>Pulls</span>
+      </a>
+
+      <nav class="header-actions" aria-label="External links">
+        <a class="text-link" id="github-profile-link" href="https://github.com" target="_blank" rel="noopener noreferrer">
+          GitHub profile
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"/><path d="M7 7h10v10"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-head" aria-labelledby="page-title">
+      <h1 id="page-title">Pull requests</h1>
+      <p class="lede">
+        Pull requests by <strong id="hero-login"></strong>.
+      </p>
+      <p class="page-meta">
+        <span id="generated-at">Loading…</span>
+        <span class="meta-note" id="private-pill" hidden>Includes private pull requests</span>
+        <span class="meta-note" id="public-only-pill" hidden>Private repositories excluded</span>
+      </p>
+    </section>
+
+    <section class="summary" aria-label="Summary">
+      <div class="summary-item">
+        <span class="summary-label">Total</span>
+        <strong class="summary-value" id="stat-total">—</strong>
+        <span class="summary-detail" id="stat-total-detail">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Waiting</span>
+        <strong class="summary-value" id="stat-waiting">—</strong>
+        <span class="summary-detail" id="stat-waiting-detail">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Merged</span>
+        <strong class="summary-value" id="stat-merged">—</strong>
+        <span class="summary-detail" id="stat-merged-detail">—</span>
+      </div>
+      <div class="summary-item">
+        <span class="summary-label">Closed without merge</span>
+        <strong class="summary-value" id="stat-closed">—</strong>
+        <span class="summary-detail" id="stat-closed-detail">—</span>
+      </div>
+    </section>
+
+    <section class="board" id="pull-requests" aria-label="Pull request list">
+      <div class="board-head">
+        <div class="tabs" role="group" aria-label="Filter pull requests by status">
+          <button class="tab is-active" type="button" data-filter="all" aria-pressed="true">
+            All <span class="tab-count" data-count="all">0</span>
+          </button>
+          <button class="tab" type="button" data-filter="waiting" aria-pressed="false">
+            Waiting <span class="tab-count" data-count="waiting">0</span>
+          </button>
+          <button class="tab" type="button" data-filter="merged" aria-pressed="false">
+            Merged <span class="tab-count" data-count="merged">0</span>
+          </button>
+          <button class="tab" type="button" data-filter="closed" aria-pressed="false">
+            Closed <span class="tab-count" data-count="closed">0</span>
+          </button>
+        </div>
+
+        <div class="controls">
+          <label class="search-box" for="search-input">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+            <input id="search-input" type="search" placeholder="Search title, repository, or #number" autocomplete="off" spellcheck="false">
+            <kbd title="Press / to search">/</kbd>
+          </label>
+          <label class="select-box">
+            <span class="sr-only">Repository</span>
+            <select id="repo-filter" aria-label="Filter by repository">
+              <option value="all">All repositories</option>
+            </select>
+          </label>
+          <label class="select-box">
+            <span class="sr-only">Sort pull requests</span>
+            <select id="sort-select" aria-label="Sort pull requests">
+              <option value="waiting" selected>Waiting first</option>
+              <option value="updated">Recently updated</option>
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="repo">Repository name</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="list-meta">
+        <p class="result-count" id="result-count" aria-live="polite"></p>
+        <button class="clear-btn" id="clear-filters" type="button" hidden>Reset filters</button>
+      </div>
+
+      <div class="pr-list" id="pr-list"></div>
+
+      <div class="empty-state" id="empty-state" hidden>
+        <h2>No pull requests match these filters.</h2>
+        <p>Change the search, repository, or status to see more results.</p>
+        <button class="empty-reset" id="empty-reset" type="button">Reset filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer">
+    <p class="footer-privacy" id="footer-privacy"></p>
+  </footer>
+
+  <noscript>
+    <div class="noscript">This page needs JavaScript to show the saved data in <code>data.js</code>.</div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
