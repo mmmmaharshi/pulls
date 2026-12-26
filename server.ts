@@ -17,7 +17,9 @@ let lastError = "";
 
 async function refreshLiveData(): Promise<void> {
   const token = getLocalGithubToken();
-  if (!token) return;
+  if (!token) {
+    return;
+  }
   try {
     const { payload } = await fetchLiveData(token, parsePublicOnly(Bun.env.PUBLIC_ONLY));
     currentData = serializeDataFile(payload);

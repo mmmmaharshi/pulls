@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import { renderPage } from "../render.ts";
-import { buildPayload, type RawPullRequest, type User } from "../shared.ts";
+import { buildPayload } from "../shared.ts";
+import type { RawPullRequest, User } from "../shared.ts";
 
 const user: User = { login: "mmmmaharshi" };
 

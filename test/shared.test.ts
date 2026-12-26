@@ -7,9 +7,8 @@ import {
   parseDataFile,
   parsePublicOnly,
   serializeDataFile,
-  type RawPullRequest,
-  type User,
 } from "../shared.ts";
+import type { RawPullRequest, User } from "../shared.ts";
 
 function pr(
   number: number,
@@ -128,9 +127,13 @@ describe("serializeDataFile", () => {
     const prefix = `window.${DATA_GLOBAL} = `;
     expect(text.startsWith(`${prefix}{`)).toBe(true);
     expect(text.endsWith("};\n")).toBe(true);
-    expect(text.includes("\\u2028")).toBe(true);
+    expect(text.includes(String.raw`\u2028`)).toBe(true);
     const parsed = parseDataFile(text);
     expect(parsed.pullRequests[0].title).toBe("line\u2028break");
+  });
+
+  test("rejects invalid payloads", () => {
+    expect(() => parseDataFile(`window.${DATA_GLOBAL} = {"bad":true};`)).toThrow("Invalid data file payload");
   });
 });
 

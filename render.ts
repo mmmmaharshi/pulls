@@ -1,9 +1,5 @@
-import {
-  countStatuses,
-  type DataPayload,
-  type PullRequest,
-  type PullRequestStatus,
-} from "./shared.ts";
+import { countStatuses } from "./shared.ts";
+import type { DataPayload, PullRequest, PullRequestStatus } from "./shared.ts";
 
 const STATUS_LABEL: Record<PullRequestStatus, string> = {
   open: "Waiting",
@@ -45,7 +41,7 @@ const updatedFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (character) => ({
+  return value.replaceAll(/[&<>"']/g, (character) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -90,13 +86,17 @@ function renderCard(pr: PullRequest): string {
 
 function replaceInner(html: string, id: string, content: string): string {
   const pattern = new RegExp(`(<([a-zA-Z0-9]+)[^>]*\\bid="${id}"[^>]*>)([\\s\\S]*?)(</\\2>)`);
-  if (!pattern.test(html)) throw new Error(`Missing template element: #${id}`);
+  if (!pattern.test(html)) {
+    throw new Error(`Missing template element: #${id}`);
+  }
   return html.replace(pattern, (_match, open, _tag, _old, close) => `${open}${content}${close}`);
 }
 
 function replaceTabCount(html: string, tab: string, value: number): string {
   const pattern = new RegExp(`(<span class="tab-count" data-count="${tab}">)[^<]*(</span>)`);
-  if (!pattern.test(html)) throw new Error(`Missing tab count: ${tab}`);
+  if (!pattern.test(html)) {
+    throw new Error(`Missing tab count: ${tab}`);
+  }
   return html.replace(pattern, `$1${value}$2`);
 }
 

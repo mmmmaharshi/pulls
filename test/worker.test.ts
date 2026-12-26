@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
-import worker, { type WorkerEnv } from "../worker.ts";
+import worker from "../worker.ts";
+import type { WorkerEnv } from "../worker.ts";
 
 function makeEnv(overrides: Partial<WorkerEnv> = {}): WorkerEnv {
   return {

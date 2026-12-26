@@ -26,7 +26,7 @@ To update the saved copy by hand, run `bun run refresh`. To hide private reposit
 
 ## Check
 
-Run `bun run test`, `bun run check`, and `bun run lint` to verify changes.
+Run `bun run test`, `bun run check`, and `bun run lint` to verify changes. Lint uses `@cloudflare/oxlint-config` through `oxlint.config.ts`.
 
 ## Build
 
@@ -54,4 +54,5 @@ The page works without the token, but refresh jobs need it. Run `bun run preview
 - `data.js`, `refresh.ts`, `shared.ts`, `github.ts` — saved data and GitHub fetch
 - `server.ts`, `worker.ts`, `local-token.ts`, `static-files.ts` — local server and Cloudflare worker
 - `build.ts`, `wrangler.jsonc`, `robots.txt`, `sitemap.xml`, `_headers` — build and Cloudflare config
+- `tsconfig.json`, `oxlint.config.ts` — type check and lint config
 - `test/`, `fonts/` — Bun tests and Geist Mono

@@ -2,6 +2,8 @@ export const DATA_FILE = "data.js";
 export const DATA_GLOBAL = "PR_DATA";
 export const PULL_REQUEST_STATUSES = ["open", "draft", "merged", "closed"] as const;
 
+export type JsonValue = string | number | boolean | null | Array<JsonValue> | JsonObject;
+export type JsonObject = { [key: string]: JsonValue };
 export type PullRequestStatus = typeof PULL_REQUEST_STATUSES[number];
 
 export interface Repository {
@@ -58,7 +60,7 @@ export interface DataPayload {
   generatedAt: string;
   user: User;
   publicOnly: boolean;
-  pullRequests: PullRequest[];
+  pullRequests: Array<PullRequest>;
 }
 
 export interface BuildPayloadResult {
@@ -97,17 +99,65 @@ export function pullRequestStatus(
   pr: Pick<RawPullRequest, "state" | "isDraft">,
 ): PullRequestStatus {
   const state = pr.state.toUpperCase();
-  if (state === "MERGED") return "merged";
-  if (state === "CLOSED") return "closed";
+  if (state === "MERGED") {
+    return "merged";
+  }
+  if (state === "CLOSED") {
+    return "closed";
+  }
   return pr.isDraft ? "draft" : "open";
 }
 
+export function isRecord(value: unknown): value is JsonObject {
+  return typeof value === "object" && value !== null;
+}
+
+export function isJsonArray(value: unknown): value is Array<JsonValue> {
+  return Array.isArray(value);
+}
+
+function isPullRequestStatus(value: unknown): value is PullRequestStatus {
+  return PULL_REQUEST_STATUSES.some((status) => status === value);
+}
+
+function isUser(value: unknown): value is User {
+  return isRecord(value) && typeof value.login === "string";
+}
+
+function isPullRequest(value: unknown): value is PullRequest {
+  if (!isRecord(value) || !isRecord(value.repository)) {
+    return false;
+  }
+  const repository = value.repository;
+  return typeof value.number === "number"
+    && typeof value.title === "string"
+    && typeof value.url === "string"
+    && isPullRequestStatus(value.status)
+    && typeof value.createdAt === "string"
+    && typeof value.updatedAt === "string"
+    && (value.closedAt === null || typeof value.closedAt === "string")
+    && (value.mergedAt === null || typeof value.mergedAt === "string")
+    && typeof repository.nameWithOwner === "string"
+    && typeof repository.isPrivate === "boolean";
+}
+
+function isDataPayload(value: unknown): value is DataPayload {
+  if (!isRecord(value)) {
+    return false;
+  }
+  return typeof value.generatedAt === "string"
+    && isUser(value.user)
+    && typeof value.publicOnly === "boolean"
+    && isJsonArray(value.pullRequests)
+    && value.pullRequests.every(isPullRequest);
+}
+
 export function filterPullRequests(
-  all: RawPullRequest[],
+  all: Array<RawPullRequest>,
   login: string,
   publicOnly: boolean,
 ): {
-  included: RawPullRequest[];
+  included: Array<RawPullRequest>;
   excludedOwn: number;
   excludedPrivate: number;
 } {
@@ -129,7 +179,7 @@ export function filterPullRequests(
 
 export function buildPayload(
   user: User,
-  allPrs: RawPullRequest[],
+  allPrs: Array<RawPullRequest>,
   publicOnly: boolean,
 ): BuildPayloadResult {
   const { included, excludedOwn, excludedPrivate } = filterPullRequests(
@@ -169,17 +219,22 @@ export function buildPayload(
 export function countStatuses(
   pullRequests: Array<Pick<PullRequest, "status">>,
 ): Record<PullRequestStatus, number> {
-  const counts = Object.fromEntries(
-    PULL_REQUEST_STATUSES.map((status) => [status, 0]),
-  ) as Record<PullRequestStatus, number>;
-  for (const pr of pullRequests) counts[pr.status] += 1;
+  const counts: Record<PullRequestStatus, number> = {
+    open: 0,
+    draft: 0,
+    merged: 0,
+    closed: 0,
+  };
+  for (const pr of pullRequests) {
+    counts[pr.status] += 1;
+  }
   return counts;
 }
 
 export function serializeDataFile(payload: DataPayload): string {
   const raw = JSON.stringify(payload, null, 2)
-    .replace(/\u2028/g, "\\u2028")
-    .replace(/\u2029/g, "\\u2029");
+    .replaceAll(String.fromCharCode(0x20_28), String.raw`\u2028`)
+    .replaceAll(String.fromCharCode(0x20_29), String.raw`\u2029`);
   return `window.${DATA_GLOBAL} = ${raw};\n`;
 }
 
@@ -189,7 +244,11 @@ export function parseDataFile(source: string): DataPayload {
   if (!trimmed.startsWith(prefix) || !trimmed.endsWith(";")) {
     throw new Error("Invalid data file format");
   }
-  return JSON.parse(trimmed.slice(prefix.length, -1)) as DataPayload;
+  const parsed: unknown = JSON.parse(trimmed.slice(prefix.length, -1));
+  if (!isDataPayload(parsed)) {
+    throw new Error("Invalid data file payload");
+  }
+  return parsed;
 }
 
 export function parsePublicOnly(value?: string): boolean {

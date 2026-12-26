@@ -64,13 +64,19 @@ function icon(name) {
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
-  if (className) node.className = className;
-  if (text !== undefined) node.textContent = text;
+  if (className) {
+    node.className = className;
+  }
+  if (text !== undefined) {
+    node.textContent = text;
+  }
   return node;
 }
 
 function matchesFilter(pr) {
-  if (state.filter === "all") return true;
+  if (state.filter === "all") {
+    return true;
+  }
   return STATUS[pr.status]?.tab === state.filter;
 }
 
@@ -80,7 +86,9 @@ function matchesRepo(pr) {
 
 function matchesQuery(pr) {
   const query = state.query.trim().toLowerCase();
-  if (!query) return true;
+  if (!query) {
+    return true;
+  }
   const haystack = [
     pr.title,
     pr.repository.nameWithOwner,
@@ -100,14 +108,14 @@ function timeValue(value) {
 }
 
 const SORTERS = {
-  waiting(a, b) {
+  waiting: (a, b) => {
     return (STATUS[a.status]?.rank ?? 9) - (STATUS[b.status]?.rank ?? 9)
       || timeValue(b.updatedAt) - timeValue(a.updatedAt);
   },
   updated: (a, b) => timeValue(b.updatedAt) - timeValue(a.updatedAt),
   newest: (a, b) => timeValue(b.createdAt) - timeValue(a.createdAt),
   oldest: (a, b) => timeValue(a.createdAt) - timeValue(b.createdAt),
-  repo(a, b) {
+  repo: (a, b) => {
     return a.repository.nameWithOwner.localeCompare(b.repository.nameWithOwner)
       || timeValue(b.updatedAt) - timeValue(a.updatedAt);
   },
@@ -133,7 +141,9 @@ function pluralize(count, forms) {
 }
 
 function percent(part, total) {
-  if (!total) return 0;
+  if (!total) {
+    return 0;
+  }
   return (part / total) * 100;
 }
 
@@ -233,7 +243,7 @@ function buildCard(pr) {
   card.dataset.status = status;
 
   const statusIcon = el("div", "pr-status-icon");
-  statusIcon.appendChild(icon(status));
+  statusIcon.append(icon(status));
 
   const main = el("div", "pr-main");
 
@@ -284,7 +294,9 @@ function syncControls() {
   document.getElementById("sort-select").value = state.sort;
 
   const dirty = Object.keys(DEFAULT_STATE).some((key) => {
-    if (key === "query") return state.query.trim() !== DEFAULT_STATE.query;
+    if (key === "query") {
+      return state.query.trim() !== DEFAULT_STATE.query;
+    }
     return state[key] !== DEFAULT_STATE[key];
   });
   document.getElementById("clear-filters").hidden = !dirty;
@@ -312,7 +324,7 @@ function render() {
   const empty = document.getElementById("empty-state");
   const fragment = document.createDocumentFragment();
 
-  visible.forEach((pr) => fragment.appendChild(buildCard(pr)));
+  visible.forEach((pr) => fragment.append(buildCard(pr)));
   list.replaceChildren(fragment);
   empty.hidden = visible.length > 0;
   list.hidden = visible.length === 0;
@@ -351,8 +363,9 @@ function setupEvents() {
 
   document.addEventListener("keydown", (event) => {
     const target = event.target;
-    const typing = target instanceof HTMLElement
-      && (target.tagName === "INPUT" || target.tagName === "SELECT" || target.tagName === "TEXTAREA" || target.isContentEditable);
+    const typing = target !== null
+      && "tagName" in target
+      && (target.tagName === "INPUT" || target.tagName === "SELECT" || target.tagName === "TEXTAREA" || target.isContentEditable === true);
     const search = document.getElementById("search-input");
 
     if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
