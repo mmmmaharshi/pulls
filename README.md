@@ -30,11 +30,13 @@ Run `bun run build`. Bun copies the site files and `data.js` to `dist/`.
 
 ## Deploy to Cloudflare
 
+The KV namespace binding is already set in `wrangler.jsonc`.
+
 1. Sign in with `bunx wrangler login`.
-2. Create the KV namespace with `bunx wrangler kv namespace create PULLS_DATA`.
-3. Replace `REPLACE_WITH_KV_NAMESPACE_ID` in `wrangler.jsonc` with the returned id.
-4. Add a GitHub token with `bunx wrangler secret put GITHUB_TOKEN`.
-5. Run `bun run deploy`.
+2. Add a GitHub token with `bunx wrangler secret put GITHUB_TOKEN`.
+3. Run `bun run deploy`.
+
+For a different Cloudflare account, create a KV namespace with `bunx wrangler kv namespace create PULLS_DATA` and replace the id in `wrangler.jsonc`.
 
 The page works without the token, but refresh jobs need it. Run `bun run preview` to test Cloudflare locally, or `bun run deploy:dry-run` to check the build without uploading.
 
